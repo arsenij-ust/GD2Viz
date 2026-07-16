@@ -7,7 +7,7 @@ Welcome to **GD2Viz**, a powerful and user-friendly visualization tool designed 
 **GD2Viz** provides a range of interactive visualizations and precomputed RNA-seq datasets. Additionally, the **GD2Viz** R package includes several functions for computing Reaction Activity Scores of glycosphingolipid metabolism and predicting GD2 Scores directly within the R environment. For comprehensive guidance, refer to the articles at [**GD2Viz webpage**](https://arsenij-ust.github.io/GD2Viz/index.html).
 
 > ⚠️ **Note:** The local version **does not** include access to precomputed public datasets (e.g., TCGA, GTEx, TARGET). To explore GD2 Scores across these datasets, please use the online version of the app, available at:
-> [http://shiny.imbei.uni-mainz.de:3838/GD2Viz](http://shiny.imbei.uni-mainz.de:3838/GD2Viz)
+> [https://shiny.imbei.uni-mainz.de/GD2Viz/](https://shiny.imbei.uni-mainz.de/GD2Viz/)
 
 ---
 
