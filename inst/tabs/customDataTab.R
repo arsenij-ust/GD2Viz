@@ -56,6 +56,7 @@ get_customData_tab <- function() {
           ),
           choices = c("raw", "ranged", "scaled"),
           selected = "raw"),
+          svmFeatureButtonUI("svmFeatBtnCustom"), br(),
           bs4Dash::actionButton("computeCustomScore", "Compute GD2 Score", status = "info"),
           uiOutput("customGD2messageUI") %>% withSpinner(., type = 7, color="#164863", size = 0.5, hide.ui = FALSE)
       ),

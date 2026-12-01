@@ -1,0 +1,8 @@
+reaction	default_role	selectable	note
+R05946	promoting	TRUE	default GD2 model feature
+R05940	promoting	TRUE	default GD2 model feature
+R05939	diminishing	TRUE	default GD2 model feature
+R05948	diminishing	TRUE	default GD2 model feature
+R05947	diminishing	TRUE	default GD2 model feature
+R05941	diminishing	TRUE	default GD2 model feature
+R01281	none	FALSE	precomputed RAS (train_data, GD2VizData) use the former OR (sum) rule; set to TRUE after recomputing them with reaction_gpr_rules.tsv

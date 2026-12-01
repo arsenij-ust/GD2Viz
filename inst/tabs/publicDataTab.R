@@ -54,6 +54,8 @@ get_publicData_tab <- function() {
             selected = "ras_prob"
           )
           )
+          ,
+          column(4, svmFeatureButtonUI("svmFeatBtnPublic"))
         )
       )
     ),

@@ -49,7 +49,7 @@
 #' @importFrom visNetwork renderVisNetwork toVisNetworkData visEdges visLayout
 #' visNetwork visNetworkProxy visNodes visOptions visRedraw visNetworkOutput
 #' @importFrom igraph as_data_frame all_simple_paths as_adjacency_matrix E
-#' edge_attr get.edge.ids
+#' edge_attr get_edge_ids
 #' @importFrom kernlab predict ksvm
 #' @importFrom rentrez entrez_summary
 #' @importFrom IHW ihw

@@ -14,7 +14,15 @@ gd2visServer <- function(input, output, session, data_path = NULL) {
     header = FALSE,
     row.names = 1
   ) %>% as.matrix() %>% drop()
-  
+
+  # GD2 model reactions (SVM features), defined globally for all tabs --------
+  svmFeatures <- svmFeatureSelectionServer(
+    input, output, session,
+    mgraph = mgraph,
+    available = rownames(trainData),
+    button_ids = c("svmFeatBtnPublic", "svmFeatBtnTCGA", "svmFeatBtnCustom")
+  )
+
   # Conditionally load private data
   if (has_private_data) {
     tcgaData   <- readRDS(system.file("extdata","RAS_datasets", "TCGA_RAS.Rds", package="GD2VizData"))
@@ -175,7 +183,7 @@ gd2visServer <- function(input, output, session, data_path = NULL) {
     req(has_private_data)
     req(input$dataTabScale, input$dataTabRASType)
     
-    model <- trainGD2model(
+    model <- trainGD2model(promoting = svmFeatures()$promoting, diminishing = svmFeatures()$diminishing,
       train_data = trainData,
       adjust_ras = input$dataTabRASType,
       adjust_input = input$dataTabScale
@@ -192,7 +200,7 @@ gd2visServer <- function(input, output, session, data_path = NULL) {
         input$dataTabScale,
         input$dataTabRASType)
     
-    pred <- computeGD2Score(
+    pred <- computeGD2Score(promoting = shiny::isolate(svmFeatures())$promoting, diminishing = shiny::isolate(svmFeatures())$diminishing,
       RAS = assay(tcgaTumorData, input$dataTabRASType),
       svm_model = GD2model(),
       adjust_input = input$dataTabScale,
@@ -259,7 +267,7 @@ gd2visServer <- function(input, output, session, data_path = NULL) {
         input$dataTabScale,
         input$dataTabRASType)
     
-    pred <- computeGD2Score(
+    pred <- computeGD2Score(promoting = shiny::isolate(svmFeatures())$promoting, diminishing = shiny::isolate(svmFeatures())$diminishing,
       RAS = assay(tcgaNormalData, input$dataTabRASType),
       svm_model = GD2model(),
       adjust_input = input$dataTabScale,
@@ -326,7 +334,7 @@ gd2visServer <- function(input, output, session, data_path = NULL) {
         input$dataTabScale,
         input$dataTabRASType)
     
-    pred <- computeGD2Score(
+    pred <- computeGD2Score(promoting = shiny::isolate(svmFeatures())$promoting, diminishing = shiny::isolate(svmFeatures())$diminishing,
       RAS = assay(gtexData, input$dataTabRASType),
       svm_model = GD2model(),
       adjust_input = input$dataTabScale,
@@ -384,7 +392,7 @@ gd2visServer <- function(input, output, session, data_path = NULL) {
         input$dataTabScale,
         input$dataTabRASType)
     
-    pred <- computeGD2Score(
+    pred <- computeGD2Score(promoting = shiny::isolate(svmFeatures())$promoting, diminishing = shiny::isolate(svmFeatures())$diminishing,
       RAS = assay(targetData, input$dataTabRASType),
       svm_model = GD2model(),
       adjust_input = input$dataTabScale,
@@ -442,7 +450,7 @@ gd2visServer <- function(input, output, session, data_path = NULL) {
         input$dataTabScale,
         input$dataTabRASType)
     
-    pred <- computeGD2Score(
+    pred <- computeGD2Score(promoting = shiny::isolate(svmFeatures())$promoting, diminishing = shiny::isolate(svmFeatures())$diminishing,
       RAS = assay(stjudeData, input$dataTabRASType),
       svm_model = GD2model(),
       adjust_input = input$dataTabScale,
@@ -500,7 +508,7 @@ gd2visServer <- function(input, output, session, data_path = NULL) {
         input$dataTabScale,
         input$dataTabRASType)
     
-    pred <- computeGD2Score(
+    pred <- computeGD2Score(promoting = shiny::isolate(svmFeatures())$promoting, diminishing = shiny::isolate(svmFeatures())$diminishing,
       RAS = assay(cbttcData, input$dataTabRASType),
       svm_model = GD2model(),
       adjust_input = input$dataTabScale,
@@ -926,14 +934,14 @@ gd2visServer <- function(input, output, session, data_path = NULL) {
     # inDataList <- list()
     rasType <- input$tcgaTabRASType
     
-    model <- trainGD2model(
+    model <- trainGD2model(promoting = svmFeatures()$promoting, diminishing = svmFeatures()$diminishing,
       train_data = trainData,
       adjust_ras = rasType,
       adjust_input = input$tcgaTabScale
     )
     # print(paste0("Model: ", rasType, "; adjust_input: ", input$tcgaTabScale))
     # print(model)
-    pred <- computeGD2Score(
+    pred <- computeGD2Score(promoting = svmFeatures()$promoting, diminishing = svmFeatures()$diminishing,
       RAS = assay(tcgaTumorData, rasType),
       svm_model = model,
       adjust_input = input$tcgaTabScale,
@@ -1928,37 +1936,47 @@ gd2visServer <- function(input, output, session, data_path = NULL) {
   })
   
   ## Train GD2 model & predict values -----
-  observeEvent(input$computeCustomScore, {
+  computeCustomGD2 <- function() {
     req(customData(), input$customScale)
     rasTypes <- c("ras", "ras_prob", "ras_prob_rec")
     modelList <- list()
     predList <- list()
     inDataList <- list()
-    
+    feats <- svmFeatures()
+
     for (rasType in rasTypes) {
       model <- trainGD2model(
         train_data = trainData,
         adjust_ras = rasType,
-        adjust_input = input$customScale
+        adjust_input = input$customScale,
+        promoting = feats$promoting,
+        diminishing = feats$diminishing
       )
       modelList[[rasType]] <- model
     }
-    
-    # print(class(modelList$ras))
-    # print(modelList$ras)
-    
+
     for (rasType in rasTypes) {
       pred <- computeGD2Score(
         RAS = customData()[[rasType]],
         svm_model = modelList[[rasType]],
         adjust_input = input$customScale,
         range_output = FALSE,
-        center = TRUE
+        center = TRUE,
+        promoting = feats$promoting,
+        diminishing = feats$diminishing
       )
       predList[[rasType]] <- pred$preds
       inDataList[[rasType]] <- pred$input_df
     }
-    customGD2(list(predList = predList, inDataList = inDataList, modelList = modelList))
+    customGD2(list(predList = predList, inDataList = inDataList,
+                   modelList = modelList, features = feats))
+  }
+
+  observeEvent(input$computeCustomScore, computeCustomGD2())
+
+  # recompute already computed GD2 scores when the model reactions change
+  observeEvent(svmFeatures(), ignoreInit = TRUE, {
+    if (!is.null(shiny::isolate(customGD2()))) computeCustomGD2()
   })
   
   output$customGD2messageUI <- renderText({
@@ -2066,7 +2084,23 @@ gd2visServer <- function(input, output, session, data_path = NULL) {
         quote = FALSE
       )
       file_paths <- c(file_paths, normalizePath(tsv_path))
-      
+
+      # reactions used as features of the GD2 model
+      feats <- custom_gd2$features
+      feat_path <- file.path(temp_dir, "GD2Viz_GD2ModelReactions.tsv")
+      write.table(
+        data.frame(
+          reaction = c(feats$promoting, feats$diminishing),
+          role = rep(c("promoting", "diminishing"),
+                     c(length(feats$promoting), length(feats$diminishing)))
+        ),
+        feat_path,
+        sep = "\t",
+        row.names = FALSE,
+        quote = FALSE
+      )
+      file_paths <- c(file_paths, normalizePath(feat_path))
+
       # TODO add  descriptive model infos
       # TXT files for modelList descriptions and metadata
       # for (i in c("ras", "ras_prob", "ras_prob_path", "ras_prob_rec")) {
@@ -2221,28 +2255,36 @@ gd2visServer <- function(input, output, session, data_path = NULL) {
     if (N == 1) {
       colors <- c("#164863")
     } else if(N == 2) {
-      c("#164863", "#ff851b")
+      colors <- c("#164863", "#ff851b")
     } else {
       colors <- brewer.pal(N, "Set2")
     }
 
-    # Define grid over the plotting domain
-    x_seq <- seq(0, 12, length.out = 100)  # promoting axis
-    y_seq <- seq(0, 4, length.out = 100)  # diminishing axis
-    
-    # Create grid of points
-    grid <- expand.grid(x = y_seq, y = x_seq)
-    
+    # Define grid over the plotting domain: the default domain (promoting
+    # 0-4, diminishing 0-12) is extended to cover the data, which can lie
+    # outside for user-defined reactions or scaled input
+    axis_range <- function(v, default_max) {
+      lo <- min(0, min(v, na.rm = TRUE))
+      hi <- max(default_max, max(v, na.rm = TRUE))
+      pad <- if (lo < 0 || hi > default_max) 0.05 * (hi - lo) else 0
+      c(lo - pad, hi + pad)
+    }
+    x_seq <- do.call(seq, as.list(c(axis_range(df$x, 4), length.out = 100)))   # promoting axis
+    y_seq <- do.call(seq, as.list(c(axis_range(df$y, 12), length.out = 100)))  # diminishing axis
+
+    # Create grid of points (x varies fastest)
+    grid <- expand.grid(x = x_seq, y = y_seq)
+
     # Predict decision values at each point in the grid
     z_vals <- predict(model, grid, type = "decision")
-    
-    # Turn z_vals into matrix matching grid layout
+
+    # Turn z_vals into matrix matching grid layout (rows = y, columns = x)
     z_matrix <- matrix(z_vals, nrow = 100, byrow = TRUE)
-    
+
     # Plot the contour
     fig <- plot_ly(
-      x = y_seq,
-      y = x_seq,
+      x = x_seq,
+      y = y_seq,
       z = z_matrix,
       type = "contour",
       contours = list(
@@ -2696,6 +2738,17 @@ gd2visServer <- function(input, output, session, data_path = NULL) {
       round(viz_mgraph$edges$padj, 3)
     )
     
+    # Reaction and reverse reaction (e.g. UGCG: ceramide -> glucosylceramide,
+    # GBA/GBA2: glucosylceramide -> ceramide) as two separate arcs bending to
+    # opposite sides instead of overlapping arrows
+    recip <- reciprocalEdges(
+      vapply(viz_mgraph$edges$from, function(x) paste(x, collapse = ","), "", USE.NAMES = FALSE),
+      vapply(viz_mgraph$edges$to, function(x) paste(x, collapse = ","), "", USE.NAMES = FALSE)
+    )
+    viz_mgraph$edges$smooth.enabled <- TRUE
+    viz_mgraph$edges$smooth.type <- ifelse(recip, "curvedCW", "dynamic")
+    viz_mgraph$edges$smooth.roundness <- ifelse(recip, 0.25, 0.5)
+
     # Merge pathway information into nodes data frame
     # viz_mgraph$nodes <- viz_mgraph$nodes %>%
     #   left_join(to_pathways, by = c("id" = "to"))
@@ -2818,10 +2871,7 @@ gd2visServer <- function(input, output, session, data_path = NULL) {
     #                                           linetype = 1)) + xlab("")
     
     
-    comps <- names(keggGet("hsa00604")[[1]]$COMPOUND)
-    comps <- gsub("G", "", comps)
-    comps[1] <- "C01290"
-    comps <- c(comps, "C01190")
+    comps <- ganglio_series_compounds  # formerly fetched via keggGet("hsa00604")
     
     e_df_lg <- e_df_lg[which(e_df_lg$from %in% comps |
                                e_df_lg$to %in% comps), ]
