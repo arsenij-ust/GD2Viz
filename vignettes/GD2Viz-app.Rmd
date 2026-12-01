@@ -219,14 +219,16 @@ The **Analyze Your Data** tab enables users to upload their own **RNA-Seq datase
 
 Users can upload their data in one of two formats:
 
-* **Count matrix and metadata** (`.tsv` format):
+* **Count matrix and metadata** (text files, tab-, comma- or semicolon-separated, e.g. `.tsv`, `.csv`, `.txt`):
 
-  * The count matrix should contain **raw, unnormalized counts**, with rows labeled by **Gene Symbols** and columns representing samples.
-  * The metadata file should contain sample-level annotations. Column names in the count matrix must match the row names in the metadata file.
+  * The count matrix should contain **raw, unnormalized counts**. The first column contains the gene identifiers (**Gene Symbols** or human **Ensembl gene IDs**, with or without version suffix), the other columns the samples. Count tables from featureCounts can be uploaded directly (comment line and annotation columns are ignored).
+  * The metadata file should contain sample-level annotations. Its first column contains the sample names, which must match the column names of the count matrix.
 
-* **DESeqDataSet object** (`.rds` format):
+* **DESeqDataSet or SummarizedExperiment object** (`.rds` format):
 
-  * This is a serialized R object containing counts and metadata, typically generated from the DESeq2 pipeline.
+  * A serialized R object containing raw counts and the sample metadata (`colData`), e.g. generated with DESeq2 or tximport. If the object has several assays, the assay with the raw counts can be selected (default: `counts`).
+
+The type of the gene identifiers is detected automatically or can be set with **Gene identifiers**. Ensembl gene IDs are mapped to gene symbols (org.Hs.eg.db); IDs mapping to the same symbol are summed. Gene symbols of the metabolic network that are not found (e.g. current HGNC symbols such as *GBA1* instead of *GBA*) are matched via their aliases. Non-integer values (e.g. expected counts) are rounded. After the computation, a summary of the gene identifier mapping and warnings (e.g. genes of the metabolic network missing in the data) are shown below the button.
   
 Text file with count data:
 

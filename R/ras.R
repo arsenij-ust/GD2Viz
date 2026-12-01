@@ -622,12 +622,14 @@ computeTransitionProbability <- function(igraph_list, attr_name, attr_rownames,
 #'
 #' The `computeReactionActivityScores` function computes reaction activity scores for a custom dataset using the provided metabolic network, training data geometric means, and other parameters. It integrates gene expression data with the metabolic network to derive reaction activity scores, transition probabilities, and adjusted reaction activity matrices.
 #'
-#' @param counts A data frame or matrix containing raw unnormalized RNA-Seq gene counts. Columns are samples, rows are genes.
-#' @param metadata A data frame containing sample metadata. Required if counts is provided.
-#' @param dds A DESeqDataSet object. If provided, counts and metadata are ignored.
+#' @param counts A data frame or matrix containing raw unnormalized RNA-Seq gene counts. Columns are samples, rows are genes (gene symbols or human Ensembl gene IDs).
+#' @param metadata A data frame containing sample metadata (row names = sample names). Required if counts is provided.
+#' @param dds A DESeqDataSet or SummarizedExperiment object with raw counts. If provided, counts and metadata are ignored.
 #' @param mgraph The graph object representing the metabolic network.
 #' @param geom A named numeric vector containing the geometric means of the training dataset.
 #' @param rules GPR rule table (see [getReactionRules()]) or `NULL` to sum all genes of a reaction.
+#' @param gene_id_type Type of the gene identifiers: `"auto"` (detect), `"symbol"` or `"ensembl"`. Ensembl IDs are mapped to gene symbols, see [harmonizeGeneIds()].
+#' @param assay_name Assay of `dds` with the raw counts (default: `"counts"` if present, otherwise the first assay).
 #'
 #' @return A list containing the Reaction Activity scores computed for the custom dataset:
 #' \describe{
@@ -636,6 +638,7 @@ computeTransitionProbability <- function(igraph_list, attr_name, attr_rownames,
 #'   \item{ras_prob}{The Reaction Activity matrix adjusted by transition probabilities.}
 #'   \item{ras_prob_path}{The Reaction Activity matrix adjusted by path-based transition probabilities (target node C01290).}
 #'   \item{ras_prob_rec}{The Reaction Activity matrix adjusted by recursive transition probabilities.}
+#'   \item{gene_report}{Report of the gene identifier harmonization (see [harmonizeGeneIds()]).}
 #' }
 #'
 #' @details Size factors are estimated with the geometric means of the training dataset; the RAS are computed on log10(normalized counts + 1) using the GPR rules of the reactions (AND = minimum, OR = sum). Transition probabilities are computed directly from the edge activity matrix (one pass for all samples).
@@ -660,11 +663,21 @@ computeTransitionProbability <- function(igraph_list, attr_name, attr_rownames,
 #' reaction_activity <- computeReactionActivityScores(custom_counts, custom_coldata, mgraph, geom)
 #' }
 computeReactionActivityScores <- function(counts = NULL, metadata = NULL, dds = NULL,
-                                          mgraph, geom, rules = getReactionRules()) {
-  custom_dds <- normalizeTestDataset(counts, metadata, dds, geom)
+                                          mgraph, geom, rules = getReactionRules(),
+                                          gene_id_type = c("auto", "symbol", "ensembl"),
+                                          assay_name = NULL) {
+  gene_id_type <- match.arg(gene_id_type)
+  mgraph <- igraph::upgrade_graph(mgraph)
+  prep <- prepareCountData(counts = counts, metadata = metadata, object = dds,
+                           assay_name = assay_name, gene_id_type = gene_id_type,
+                           mgraph = mgraph)
+  custom_dds <- normalizeTestDataset(dds = prep$dds, geom = geom)
 
-  if (!all(c("B3GALT4", "ST8SIA1", "ST8SIA5", "B4GALNT1") %in% rownames(custom_dds))) {
-    stop("Necessary gene symbols not found in the count matrix.")
+  required <- c("B3GALT4", "ST8SIA1", "ST8SIA5", "B4GALNT1")
+  if (!all(required %in% rownames(custom_dds))) {
+    stop("Necessary genes not found in the count data: ",
+         paste(setdiff(required, rownames(custom_dds)), collapse = ", "),
+         ". Please provide gene symbols or human Ensembl gene IDs.")
   }
 
   # only the genes of the network are needed for the RAS (normalization is
@@ -700,7 +713,8 @@ computeReactionActivityScores <- function(counts = NULL, metadata = NULL, dds = 
     ras = as.matrix(ras),
     ras_prob = as.matrix(ras_prob),
     ras_prob_path = as.matrix(ras_prob_path),
-    ras_prob_rec = as.matrix(ras_prob_rec)
+    ras_prob_rec = as.matrix(ras_prob_rec),
+    gene_report = prep$report
   ))
 }
 
