@@ -25,212 +25,248 @@ export(readTabularFile)
 export(resample)
 export(trainGD2model)
 importFrom(AnnotationDbi,mapIds)
-importFrom(ComplexHeatmap,Heatmap)
-importFrom(ComplexHeatmap,HeatmapAnnotation)
-importFrom(ComplexHeatmap,draw)
-importFrom(DESeq2,"sizeFactors<-")
-importFrom(DESeq2,DESeq)
-importFrom(DESeq2,DESeqDataSetFromMatrix)
-importFrom(DESeq2,counts)
-importFrom(DESeq2,design)
-importFrom(DESeq2,estimateSizeFactorsForMatrix)
-importFrom(DESeq2,lfcShrink)
-importFrom(DESeq2,plotCounts)
-importFrom(DESeq2,results)
-importFrom(DESeq2,sizeFactors)
-importFrom(DESeq2,summary)
-importFrom(DT,dataTableOutput)
-importFrom(DT,datatable)
-importFrom(DT,renderDataTable)
+importFrom(ComplexHeatmap,
+  Heatmap,
+  HeatmapAnnotation,
+  draw
+)
+importFrom(DESeq2,
+  "sizeFactors<-",
+  DESeq,
+  DESeqDataSetFromMatrix,
+  counts,
+  design,
+  estimateSizeFactorsForMatrix,
+  lfcShrink,
+  plotCounts,
+  results,
+  sizeFactors,
+  summary
+)
+importFrom(DT,
+  dataTableOutput,
+  datatable,
+  renderDataTable
+)
 importFrom(IHW,ihw)
 importFrom(KEGGREST,keggGet)
 importFrom(RColorBrewer,brewer.pal)
 importFrom(S4Vectors,metadata)
-importFrom(SummarizedExperiment,"colData<-")
-importFrom(SummarizedExperiment,SummarizedExperiment)
-importFrom(SummarizedExperiment,assay)
-importFrom(SummarizedExperiment,assayNames)
-importFrom(SummarizedExperiment,assays)
-importFrom(SummarizedExperiment,colData)
-importFrom(bs4Dash,accordion)
-importFrom(bs4Dash,accordionItem)
-importFrom(bs4Dash,box)
-importFrom(bs4Dash,boxSidebar)
-importFrom(bs4Dash,bs4DashFooter)
-importFrom(bs4Dash,bs4ValueBox)
-importFrom(bs4Dash,dashboardBody)
-importFrom(bs4Dash,dashboardHeader)
-importFrom(bs4Dash,dashboardPage)
-importFrom(bs4Dash,dashboardSidebar)
-importFrom(bs4Dash,dropdownMenu)
-importFrom(bs4Dash,menuItem)
-importFrom(bs4Dash,notificationItem)
-importFrom(bs4Dash,renderValueBox)
-importFrom(bs4Dash,sidebarHeader)
-importFrom(bs4Dash,sidebarMenu)
-importFrom(bs4Dash,tabBox)
-importFrom(bs4Dash,tabItem)
-importFrom(bs4Dash,tabItems)
-importFrom(bs4Dash,valueBoxOutput)
+importFrom(SummarizedExperiment,
+  "colData<-",
+  SummarizedExperiment,
+  assay,
+  assayNames,
+  assays,
+  colData
+)
+importFrom(bs4Dash,
+  accordion,
+  accordionItem,
+  box,
+  boxSidebar,
+  bs4DashFooter,
+  bs4ValueBox,
+  dashboardBody,
+  dashboardHeader,
+  dashboardPage,
+  dashboardSidebar,
+  dropdownMenu,
+  menuItem,
+  notificationItem,
+  renderValueBox,
+  sidebarHeader,
+  sidebarMenu,
+  tabBox,
+  tabItem,
+  tabItems,
+  valueBoxOutput
+)
 importFrom(circlize,colorRamp2)
 importFrom(colorspace,scale_color_continuous_sequential)
-importFrom(dplyr,bind_rows)
-importFrom(dplyr,case_when)
-importFrom(dplyr,coalesce)
-importFrom(dplyr,distinct)
-importFrom(dplyr,filter)
-importFrom(dplyr,left_join)
-importFrom(dplyr,mutate)
-importFrom(dplyr,select)
-importFrom(fresh,bs4dash_color)
-importFrom(fresh,bs4dash_status)
-importFrom(fresh,bs4dash_vars)
-importFrom(fresh,bs4dash_yiq)
-importFrom(fresh,create_theme)
-importFrom(fresh,use_theme)
-importFrom(ggplot2,aes)
-importFrom(ggplot2,aes_string)
-importFrom(ggplot2,coord_cartesian)
-importFrom(ggplot2,element_line)
-importFrom(ggplot2,element_text)
-importFrom(ggplot2,facet_wrap)
-importFrom(ggplot2,geom_boxplot)
-importFrom(ggplot2,geom_histogram)
-importFrom(ggplot2,geom_hline)
-importFrom(ggplot2,geom_jitter)
-importFrom(ggplot2,geom_point)
-importFrom(ggplot2,geom_rug)
-importFrom(ggplot2,geom_text)
-importFrom(ggplot2,geom_vline)
-importFrom(ggplot2,ggplot)
-importFrom(ggplot2,ggtitle)
-importFrom(ggplot2,labs)
-importFrom(ggplot2,position_jitter)
-importFrom(ggplot2,scale_color_discrete)
-importFrom(ggplot2,scale_color_manual)
-importFrom(ggplot2,scale_colour_manual)
-importFrom(ggplot2,scale_x_discrete)
-importFrom(ggplot2,scale_y_continuous)
-importFrom(ggplot2,scale_y_log10)
-importFrom(ggplot2,theme)
-importFrom(ggplot2,theme_bw)
-importFrom(ggplot2,theme_classic)
-importFrom(ggplot2,theme_minimal)
-importFrom(ggplot2,unit)
-importFrom(ggplot2,xlab)
-importFrom(ggplot2,ylab)
+importFrom(dplyr,
+  bind_rows,
+  case_when,
+  coalesce,
+  distinct,
+  filter,
+  left_join,
+  mutate,
+  select
+)
+importFrom(fresh,
+  bs4dash_color,
+  bs4dash_status,
+  bs4dash_vars,
+  bs4dash_yiq,
+  create_theme,
+  use_theme
+)
+importFrom(ggplot2,
+  aes,
+  aes_string,
+  coord_cartesian,
+  element_line,
+  element_text,
+  facet_wrap,
+  geom_boxplot,
+  geom_histogram,
+  geom_hline,
+  geom_jitter,
+  geom_point,
+  geom_rug,
+  geom_text,
+  geom_vline,
+  ggplot,
+  ggtitle,
+  labs,
+  position_jitter,
+  scale_color_discrete,
+  scale_color_manual,
+  scale_colour_manual,
+  scale_x_discrete,
+  scale_y_continuous,
+  scale_y_log10,
+  theme,
+  theme_bw,
+  theme_classic,
+  theme_minimal,
+  unit,
+  xlab,
+  ylab
+)
 importFrom(ggrepel,geom_text_repel)
-importFrom(igraph,E)
-importFrom(igraph,all_simple_paths)
-importFrom(igraph,as_adjacency_matrix)
-importFrom(igraph,as_data_frame)
-importFrom(igraph,edge_attr)
-importFrom(igraph,get_edge_ids)
-importFrom(kernlab,ksvm)
-importFrom(kernlab,predict)
-importFrom(limma,eBayes)
-importFrom(limma,lmFit)
-importFrom(limma,topTable)
-importFrom(limma,voom)
+importFrom(igraph,
+  E,
+  all_simple_paths,
+  as_adjacency_matrix,
+  as_data_frame,
+  edge_attr,
+  get_edge_ids
+)
+importFrom(kernlab,
+  ksvm,
+  predict
+)
+importFrom(limma,
+  eBayes,
+  lmFit,
+  topTable,
+  voom
+)
 importFrom(magrittr,"%>%")
 importFrom(methods,is)
 importFrom(org.Hs.eg.db,org.Hs.eg.db)
-importFrom(plotly,add_trace)
-importFrom(plotly,ggplotly)
-importFrom(plotly,layout)
-importFrom(plotly,plot_ly)
-importFrom(plotly,plotlyOutput)
-importFrom(plotly,renderPlotly)
-importFrom(plotly,toWebGL)
-importFrom(prompter,add_prompt)
-importFrom(prompter,use_prompt)
+importFrom(plotly,
+  add_trace,
+  ggplotly,
+  layout,
+  plot_ly,
+  plotlyOutput,
+  renderPlotly,
+  toWebGL
+)
+importFrom(prompter,
+  add_prompt,
+  use_prompt
+)
 importFrom(rentrez,entrez_summary)
-importFrom(shiny,HTML)
-importFrom(shiny,a)
-importFrom(shiny,actionButton)
-importFrom(shiny,addResourcePath)
-importFrom(shiny,br)
-importFrom(shiny,checkboxInput)
-importFrom(shiny,code)
-importFrom(shiny,column)
-importFrom(shiny,conditionalPanel)
-importFrom(shiny,div)
-importFrom(shiny,downloadButton)
-importFrom(shiny,downloadHandler)
-importFrom(shiny,fileInput)
-importFrom(shiny,fluidRow)
-importFrom(shiny,getDefaultReactiveDomain)
-importFrom(shiny,h3)
-importFrom(shiny,hr)
-importFrom(shiny,htmlOutput)
-importFrom(shiny,icon)
-importFrom(shiny,imageOutput)
-importFrom(shiny,img)
-importFrom(shiny,incProgress)
-importFrom(shiny,includeMarkdown)
-importFrom(shiny,modalDialog)
-importFrom(shiny,need)
-importFrom(shiny,numericInput)
-importFrom(shiny,observe)
-importFrom(shiny,observeEvent)
-importFrom(shiny,p)
-importFrom(shiny,plotOutput)
-importFrom(shiny,radioButtons)
-importFrom(shiny,reactiveVal)
-importFrom(shiny,renderImage)
-importFrom(shiny,renderPlot)
-importFrom(shiny,renderPrint)
-importFrom(shiny,renderText)
-importFrom(shiny,renderUI)
-importFrom(shiny,req)
-importFrom(shiny,selectInput)
-importFrom(shiny,selectizeInput)
-importFrom(shiny,shinyApp)
-importFrom(shiny,showModal)
-importFrom(shiny,showNotification)
-importFrom(shiny,sliderInput)
-importFrom(shiny,tabPanel)
-importFrom(shiny,tagList)
-importFrom(shiny,tags)
-importFrom(shiny,textOutput)
-importFrom(shiny,uiOutput)
-importFrom(shiny,updateSelectizeInput)
-importFrom(shiny,validate)
-importFrom(shiny,verbatimTextOutput)
-importFrom(shiny,withProgress)
+importFrom(shiny,
+  HTML,
+  a,
+  actionButton,
+  addResourcePath,
+  br,
+  checkboxInput,
+  code,
+  column,
+  conditionalPanel,
+  div,
+  downloadButton,
+  downloadHandler,
+  fileInput,
+  fluidRow,
+  getDefaultReactiveDomain,
+  h3,
+  hr,
+  htmlOutput,
+  icon,
+  imageOutput,
+  img,
+  incProgress,
+  includeMarkdown,
+  modalDialog,
+  need,
+  numericInput,
+  observe,
+  observeEvent,
+  p,
+  plotOutput,
+  radioButtons,
+  reactiveVal,
+  renderImage,
+  renderPlot,
+  renderPrint,
+  renderText,
+  renderUI,
+  req,
+  selectInput,
+  selectizeInput,
+  shinyApp,
+  showModal,
+  showNotification,
+  sliderInput,
+  tabPanel,
+  tagList,
+  tags,
+  textOutput,
+  uiOutput,
+  updateSelectizeInput,
+  validate,
+  verbatimTextOutput,
+  withProgress
+)
 importFrom(shinycssloaders,withSpinner)
-importFrom(shinyjs,runjs)
-importFrom(shinyjs,useShinyjs)
-importFrom(stats,aggregate)
-importFrom(stats,cor)
-importFrom(stats,ks.test)
-importFrom(stats,median)
-importFrom(stats,model.matrix)
-importFrom(stats,na.omit)
-importFrom(stats,p.adjust)
-importFrom(stats,quantile)
-importFrom(stats,relevel)
-importFrom(stats,sd)
+importFrom(shinyjs,
+  runjs,
+  useShinyjs
+)
+importFrom(stats,
+  aggregate,
+  cor,
+  ks.test,
+  median,
+  model.matrix,
+  na.omit,
+  p.adjust,
+  quantile,
+  relevel,
+  sd
+)
 importFrom(stringr,str_detect)
 importFrom(tidyr,pivot_longer)
-importFrom(utils,citation)
-importFrom(utils,head)
-importFrom(utils,packageDescription)
-importFrom(utils,packageVersion)
-importFrom(utils,read.delim)
-importFrom(utils,read.table)
-importFrom(utils,sessionInfo)
-importFrom(utils,tail)
-importFrom(utils,write.csv)
-importFrom(utils,write.table)
-importFrom(visNetwork,renderVisNetwork)
-importFrom(visNetwork,toVisNetworkData)
-importFrom(visNetwork,visEdges)
-importFrom(visNetwork,visLayout)
-importFrom(visNetwork,visNetwork)
-importFrom(visNetwork,visNetworkOutput)
-importFrom(visNetwork,visNetworkProxy)
-importFrom(visNetwork,visNodes)
-importFrom(visNetwork,visOptions)
-importFrom(visNetwork,visRedraw)
+importFrom(utils,
+  citation,
+  head,
+  packageDescription,
+  packageVersion,
+  read.delim,
+  read.table,
+  sessionInfo,
+  tail,
+  write.csv,
+  write.table
+)
+importFrom(visNetwork,
+  renderVisNetwork,
+  toVisNetworkData,
+  visEdges,
+  visLayout,
+  visNetwork,
+  visNetworkOutput,
+  visNetworkProxy,
+  visNodes,
+  visOptions,
+  visRedraw
+)
 importFrom(zip,zip)
