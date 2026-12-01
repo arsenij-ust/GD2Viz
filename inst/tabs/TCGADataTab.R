@@ -79,6 +79,8 @@ get_TCGAData_tab <- function() {
                      "RAS adj. by recursive transition probability" = "ras_prob_rec"),
                    selected = "ras_prob")
           )
+          ,
+          column(4, svmFeatureButtonUI("svmFeatBtnTCGA"))
           
         )
       )

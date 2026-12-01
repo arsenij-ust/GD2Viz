@@ -420,39 +420,31 @@ test_that("computeTransitionProbability computes correct transition probabilitie
       to_node <- unlist(edge_df[r, c("to")])
       edge_df[r, "weight"] <- adm_norm[from_node, to_node]
     }
-    expect_equal(edge_df$weight, transition_probs[, i])
+    # reactions occurring on several edges are reported once (first edge)
+    keep <- !duplicated(E(g1)$`miriam.kegg.reaction`)
+    expect_equal(edge_df$weight[keep], unname(transition_probs[, i]))
   }
 })
 
 test_that("computeTransitionProbability handles target_node", {
-  # Create a list of sample igraph objects
-  g1 <- make_ring(10)
-  E(g1)$`miriam.kegg.reaction` <- sample(letters[1:5], 10, replace = TRUE)
-  E(g1)$weight <- runif(10)
-  igraph_list <- list(g1)
+  # a -> b -> c, b -> d and an unreachable edge x -> y
+  g1 <- make_graph(c("a", "b", "b", "c", "b", "d", "x", "y"), directed = TRUE)
+  E(g1)$`miriam.kegg.reaction` <- c("r1", "r2", "r3", "r4")
+  E(g1)$weight <- c(2, 1, 3, 5)
+  igraph_list <- list(S1 = g1)
 
-  # Set target_node
-  target_node <- V(g1)[1]
+  tp1 <- computeTransitionProbability(igraph_list, attr_name = "weight",
+                                      attr_rownames = "miriam.kegg.reaction")
+  transition_probs <- computeTransitionProbability(igraph_list, attr_name = "weight",
+                                                   attr_rownames = "miriam.kegg.reaction",
+                                                   target_node = "a")
 
-  # Compute transition probabilities
-  transition_probs <- computeTransitionProbability(igraph_list, attr_name = "weight", attr_rownames = "miriam.kegg.reaction", target_node = target_node)
-
-  # Check if the transition probabilities are computed correctly for paths from the target node
-  path_list <- all_simple_paths(g1, from = target_node)
-  for (path in path_list) {
-    path_name <- paste0(names(path), collapse = "_")
-    VP <- names(path)
-    EP <- rep(VP, each = 2)[-1]
-    EP <- EP[-length(EP)]
-    eid <- get.edge.ids(g1, EP)
-    r <- unlist(edge_attr(g1, "miriam.kegg.reaction", eid))
-    if (length(r) > 1) {
-      expected_probs <- apply(transition_probs[r, , drop = FALSE], 2, prod)
-    } else {
-      expected_probs <- transition_probs[r, ]
-    }
-    expect_equal(transition_probs[path_name, ], expected_probs)
-  }
+  # each reaction gets the product of the transition probabilities of the
+  # path from the target node that ends with it; unreachable reactions get 0
+  expect_equal(unname(tp1[, 1]), c(1, 0.25, 0.75, 1))
+  expect_equal(rownames(transition_probs), c("r1", "r2", "r3", "r4"))
+  expect_equal(unname(transition_probs[, 1]),
+               c(tp1["r1", 1], tp1["r1", 1] * tp1["r2", 1], tp1["r1", 1] * tp1["r3", 1], 0))
 })
 
 test_that("computeTransitionProbability handles pass_through", {
@@ -463,11 +455,15 @@ test_that("computeTransitionProbability handles pass_through", {
   igraph_list <- list(g1)
 
   # Compute transition probabilities with pass_through
+  attr_rownames <- "miriam.kegg.reaction"
+  set.seed(123)
   transition_probs <- computeTransitionProbability(igraph_list, attr_name = "weight", attr_rownames = "miriam.kegg.reaction", pass_through = TRUE, mgraph = g1)
+  transition_probs_1 <- computeTransitionProbability(igraph_list, attr_name = "weight", attr_rownames = "miriam.kegg.reaction")
+  set.seed(123)
 
   # Check if the transition probabilities are recursively adjusted correctly
   g_df <- as_data_frame(g1)
-  r_tp_1_list <- apply(transition_probs, 2, function(x) {
+  r_tp_1_list <- apply(transition_probs_1, 2, function(x) {
     graph <- assignTP(g1, x)
     adm <- as_adjacency_matrix(graph, attr = "tp", sparse = FALSE)
     sapply(1:length(x), function(i) {
@@ -492,7 +488,8 @@ test_that("computeTransitionProbability handles pass_through", {
       }
     })
   })
-  rownames(r_tp_1_list) <- rownames(transition_probs)
+  r_tp_1_list <- matrix(r_tp_1_list, nrow = nrow(transition_probs_1),
+                        dimnames = dimnames(transition_probs_1))
   expect_equal(transition_probs, r_tp_1_list)
 })
 
@@ -534,6 +531,6 @@ test_that("computeTransitionProbability works with a single edge", {
   # Check if the transition probability is correctly computed
   expect_equal(ncol(transition_probs), length(igraph_list))
   expect_equal(nrow(transition_probs), 1)
-  expect_equal(transition_probs["a", 1], 1)
+  expect_equal(unname(transition_probs["a", 1]), 1)
 })
 

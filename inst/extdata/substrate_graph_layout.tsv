@@ -1,0 +1,105 @@
+id	label	x	y	pathway_id	pathway
+C12126	Dihydroceramide	690	95	hsa00600	Sphingolipid metabolism
+C02960	Ceramide 1-phosphate	1058	-19	hsa00600	Sphingolipid metabolism
+C06124	Sphingosine 1-phosphate	759	323	hsa00600	Sphingolipid metabolism
+C01120	Sphinganine 1-phosphate	460	285	hsa00600	Sphingolipid metabolism
+C12145	Phytoceramide	920	-57	hsa00600	Sphingolipid metabolism
+C00836	Sphinganine	460	95	hsa00600	Sphingolipid metabolism
+C00550	Sphingomyelin	1150	0	hsa00600	Sphingolipid metabolism
+C00319	Sphingosine	920	247	hsa00600	Sphingolipid metabolism
+C00195	N-Acylsphingosine	920	95	hsa00600	Sphingolipid metabolism
+C00065	L-Serine	0	28	hsa00600	Sphingolipid metabolism
+C00154	Palmitoyl-CoA	0	162	hsa00600	Sphingolipid metabolism
+C02934	3-Dehydrosphinganine	230	95	hsa00600	Sphingolipid metabolism
+C06126	Digalactosylceramide	1426	285	hsa00600	Sphingolipid metabolism
+C02686	Galactosylceramide	1150	285	hsa00600	Sphingolipid metabolism
+C06128	GM4	1012	380	hsa00600	Sphingolipid metabolism
+C01190	Glucosylceramide	1288	95	hsa00600	Sphingolipid metabolism
+C06125	Sulfatide	1288	380	hsa00600	Sphingolipid metabolism
+C22467	Gangliotriaosylceramide-II3 sulfate	1932	-28	hsa00600	Sphingolipid metabolism
+C03405	Lactosylceramide sulfate	1702	-28	hsa00600	Sphingolipid metabolism
+00067	nLc6Cer	2634	808	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00085	(Gal)4 (Glc)1 (GlcNAc)3 (LFuc)2 (Cer)1	2369	1591	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00084	(Gal)4 (Glc)1 (GlcNAc)3 (LFuc)1 (Cer)1	2104	1591	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00081	(Gal)3 (Glc)1 (GlcNAc)2 (LFuc)2 (Cer)1	3162	641	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00089	V3Fuc-nLc6Cer	2898	570	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00066	nLc5Cer	2369	808	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00036	Lc3Cer	1840	1250	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00069	nLc8Cer	1840	1591	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00071	VI2Fuc-nLc6	2898	712	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00055	IV2Fuc-nLc4Cer	2369	914	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00062	Sialyl-3-paragloboside	2369	1057	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00050	Paragloboside	2104	1063	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00074	(Gal)4 (GalNAc)1 (Glc)1 (GlcNAc)2 (LFuc)2 (Cer)1	2104	1662	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00073	(Gal)4 (GalNAc)1 (Glc)1 (GlcNAc)2 (LFuc)1 (Cer)1	1840	1662	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00051	nLc5Cer	1840	1734	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+C01290	Lactosylceramide	1610	95	hsa00600	Sphingolipid metabolism
+00058	Type IIIH glycolipid	2104	1805	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00057	(Gal)3 (GalNAc)1 (Glc)1 (GlcNAc)1 (LFuc)1 (Cer)1	1840	1805	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00037	Lc4Cer	2104	1437	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00038	(Gal)3 (Glc)1 (GlcNAc)1 (Cer)1	1840	1876	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00044	IV2Fuc-Lc4Cer	2369	1342	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00039	Type IB glycolipid	2104	1876	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00042	Type IA glycolipid	2634	1306	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00047	3'-isoLM1	2369	1449	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00094	Globoside	2162	209	hsa00603	Glycosphingolipid biosynthesis - globo and isoglobo series
+00095	Forssman antigen, IV3GalNAca-Gb4Cer	2392	142	hsa00603	Glycosphingolipid biosynthesis - globo and isoglobo series
+00097	Galactosylgloboside	2392	228	hsa00603	Glycosphingolipid biosynthesis - globo and isoglobo series
+00103	(Gal)4 (GalNAc)1 (Glc)1 (GlcNAc)1 (Cer)1	2622	437	hsa00603	Glycosphingolipid biosynthesis - globo and isoglobo series
+00093	Globotriaosylceramide	1932	209	hsa00603	Glycosphingolipid biosynthesis - globo and isoglobo series
+00403	iGb3-Cer	1932	418	hsa00603	Glycosphingolipid biosynthesis - globo and isoglobo series
+00392	iGb4-Cer	2162	418	hsa00603	Glycosphingolipid biosynthesis - globo and isoglobo series
+11492	IV4-alpha-Gal-Gb4Cer	2392	314	hsa00603	Glycosphingolipid biosynthesis - globo and isoglobo series
+13080	NORint	2622	342	hsa00603	Glycosphingolipid biosynthesis - globo and isoglobo series
+00110	GM1	2300	-446	hsa00604	Glycosphingolipid biosynthesis - ganglio series
+00109	GM2	2070	-446	hsa00604	Glycosphingolipid biosynthesis - ganglio series
+00113	GD3	1840	-294	hsa00604	Glycosphingolipid biosynthesis - ganglio series
+00119	GT2	2070	-142	hsa00604	Glycosphingolipid biosynthesis - ganglio series
+00118	GT3	1840	-142	hsa00604	Glycosphingolipid biosynthesis - ganglio series
+00115	GD1b	2300	-294	hsa00604	Glycosphingolipid biosynthesis - ganglio series
+00116	GT1b	2530	-294	hsa00604	Glycosphingolipid biosynthesis - ganglio series
+00111	GD1a	2530	-446	hsa00604	Glycosphingolipid biosynthesis - ganglio series
+00125	GM1b	2300	-618	hsa00604	Glycosphingolipid biosynthesis - ganglio series
+00108	GM3	1840	-446	hsa00604	Glycosphingolipid biosynthesis - ganglio series
+00114	GD2	2070	-294	hsa00604	Glycosphingolipid biosynthesis - ganglio series
+00123	GA2	1840	-618	hsa00604	Glycosphingolipid biosynthesis - ganglio series
+00124	GA1	2070	-618	hsa00604	Glycosphingolipid biosynthesis - ganglio series
+C00346	Ethanolamine phosphate	690	380	hsa00600	Sphingolipid metabolism
+C12144	Phytosphingosine	690	-57	hsa00600	Sphingolipid metabolism
+C06127	Digalactosylceramide sulfate	1656	285	hsa00600	Sphingolipid metabolism
+00076	III3Fuc-nLc6Cer	2898	784	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00088	VI3NeuAc-nLc6Cer	2898	855	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00068	nLc7Cer	2898	926	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00077	(Gal)3 (Glc)1 (GlcNAc)3 (Cer)1	2898	998	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00086	(Gal)4 (Glc)1 (GlcNAc)3 (LFuc)3 (Cer)1	2634	1591	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00082	(Gal)3 (Glc)1 (GlcNAc)2 (LFuc)3 (Cer)1	3427	641	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00090	V3Fuc,III3Fuc-nLc6Cer	3162	570	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00072	(Gal)3 (GalNAc)1 (Glc)1 (GlcNAc)2 (LFuc)1 (Cer)1	3162	712	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00083	(Gal)4 (Glc)1 (GlcNAc)2 (LFuc)1 (Cer)1	3162	784	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00056	III3,IV2Fuc-nLc4Cer	2634	879	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00052	Type II B antigen	2104	1734	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00054	Type II A antigen	2634	950	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00063	IV3NeuAc,III3Fuc-nLc4Cer	2634	1021	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00064	3',8'-LD1	2634	1092	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00060	III3Fuc-nLc4Cer	2369	1128	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00428	IV4Gala-nLc4-Cer	2369	1199	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00889	PX2	2369	1271	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00075	Type IIIAb	2369	1662	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00059	Type IIIA glycolipid	2369	1805	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00046	Fuc-Lc4Cer	2369	1520	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00045	IV2Fuc,III4Fuc-Lc4Cer	2634	1378	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00040	(Gal)3 (Glc)1 (GlcNAc)1 (LFuc)2 (Cer)1	2369	1876	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00043	(Gal)2 (GalNAc)1 (Glc)1 (GlcNAc)1 (LFuc)2 (Cer)1	2898	1306	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00048	Fuc-3'-isoLM1	2634	1449	hsa00601	Glycosphingolipid biosynthesis - lacto and neolacto series
+00098	Monosialylgalactosylgloboside	2622	190	hsa00603	Glycosphingolipid biosynthesis - globo and isoglobo series
+00099	Globo-H	2622	266	hsa00603	Glycosphingolipid biosynthesis - globo and isoglobo series
+00104	(Gal)4 (GalNAc)1 (Glc)1 (GlcNAc)1 (LFuc)1 (Cer)1	2852	437	hsa00603	Glycosphingolipid biosynthesis - globo and isoglobo series
+02977	(Gal)2 (GalNAc)2 (Glc)1 (Cer)1	2392	418	hsa00603	Glycosphingolipid biosynthesis - globo and isoglobo series
+13081	NOR2 antigen	2852	342	hsa00603	Glycosphingolipid biosynthesis - globo and isoglobo series
+00120	GT1c	2300	-142	hsa00604	Glycosphingolipid biosynthesis - ganglio series
+00117	GQ1b	2760	-342	hsa00604	Glycosphingolipid biosynthesis - ganglio series
+00129	GQ1balpha	2760	-247	hsa00604	Glycosphingolipid biosynthesis - ganglio series
+00128	GT1aalpha	2760	-399	hsa00604	Glycosphingolipid biosynthesis - ganglio series
+00112	GT1a	2760	-494	hsa00604	Glycosphingolipid biosynthesis - ganglio series
+00126	GD1c	2530	-674	hsa00604	Glycosphingolipid biosynthesis - ganglio series
+00127	GD1a	2530	-560	hsa00604	Glycosphingolipid biosynthesis - ganglio series

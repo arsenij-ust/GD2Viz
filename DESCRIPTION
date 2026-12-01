@@ -45,7 +45,7 @@ Imports:
     KEGGREST,
     shinyjs,
     visNetwork,
-    igraph,
+    igraph (>= 2.0.0),
     kernlab,
     org.Hs.eg.db,
     stringr,
