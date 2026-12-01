@@ -10,21 +10,27 @@ computeReactionActivityScores(
   dds = NULL,
   mgraph,
   geom,
-  rules = getReactionRules()
+  rules = getReactionRules(),
+  gene_id_type = c("auto", "symbol", "ensembl"),
+  assay_name = NULL
 )
 }
 \arguments{
-\item{counts}{A data frame or matrix containing raw unnormalized RNA-Seq gene counts. Columns are samples, rows are genes.}
+\item{counts}{A data frame or matrix containing raw unnormalized RNA-Seq gene counts. Columns are samples, rows are genes (gene symbols or human Ensembl gene IDs).}
 
-\item{metadata}{A data frame containing sample metadata. Required if counts is provided.}
+\item{metadata}{A data frame containing sample metadata (row names = sample names). Required if counts is provided.}
 
-\item{dds}{A DESeqDataSet object. If provided, counts and metadata are ignored.}
+\item{dds}{A DESeqDataSet or SummarizedExperiment object with raw counts. If provided, counts and metadata are ignored.}
 
 \item{mgraph}{The graph object representing the metabolic network.}
 
 \item{geom}{A named numeric vector containing the geometric means of the training dataset.}
 
 \item{rules}{GPR rule table (see \code{\link[=getReactionRules]{getReactionRules()}}) or \code{NULL} to sum all genes of a reaction.}
+
+\item{gene_id_type}{Type of the gene identifiers: \code{"auto"} (detect), \code{"symbol"} or \code{"ensembl"}. Ensembl IDs are mapped to gene symbols, see \code{\link[=harmonizeGeneIds]{harmonizeGeneIds()}}.}
+
+\item{assay_name}{Assay of \code{dds} with the raw counts (default: \code{"counts"} if present, otherwise the first assay).}
 }
 \value{
 A list containing the Reaction Activity scores computed for the custom dataset:
@@ -34,6 +40,7 @@ A list containing the Reaction Activity scores computed for the custom dataset:
 \item{ras_prob}{The Reaction Activity matrix adjusted by transition probabilities.}
 \item{ras_prob_path}{The Reaction Activity matrix adjusted by path-based transition probabilities (target node C01290).}
 \item{ras_prob_rec}{The Reaction Activity matrix adjusted by recursive transition probabilities.}
+\item{gene_report}{Report of the gene identifier harmonization (see \code{\link[=harmonizeGeneIds]{harmonizeGeneIds()}}).}
 }
 }
 \description{

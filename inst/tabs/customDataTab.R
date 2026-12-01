@@ -18,7 +18,7 @@ get_customData_tab <- function() {
           "Choose Data Type:",
           tags$span(icon("circle-question")) %>%
             add_prompt(
-              message = "Upload options: 1) Two text files: a raw count matrix (genes × samples) and matching metadata (samples × groups). Sample names must align in both files. 2) A SummarizedExperiment or DESeqDataSet object. (Note: For large datasets, use the R functions locally)",
+              message = "Upload options: 1) Two text files (tab, comma or semicolon separated): a raw count matrix (genes × samples, first column = gene identifiers) and matching metadata (samples × variables, first column = sample names). Sample names must align in both files. 2) A DESeqDataSet or SummarizedExperiment object (.rds) with raw counts. Genes can be gene symbols or human Ensembl gene IDs. (Note: For large datasets, use the R functions locally)",
               position = "right",
               type = "info",
               size = "large",
@@ -26,18 +26,36 @@ get_customData_tab <- function() {
             )
         ),
         choices = list("count matrix & metadata" = "countMeta",
-                       "DESeqDataSet object" = "dds"),
+                       "R object (.rds)" = "dds"),
         selected = "countMeta"),
-        
+
         conditionalPanel(
           condition = "input.dataType == 'countMeta'",
-          fileInput("countsFile", "Upload counts matrix file (.tsv):"),
-          fileInput("metadataFile", "Upload metadata file (.tsv):")
+          fileInput("countsFile", "Upload counts matrix file (.tsv, .csv, .txt):",
+                    accept = c(".tsv", ".csv", ".txt", ".tab")),
+          fileInput("metadataFile", "Upload metadata file (.tsv, .csv, .txt):",
+                    accept = c(".tsv", ".csv", ".txt", ".tab"))
         ),
         conditionalPanel(
           condition = "input.dataType == 'dds'",
-          fileInput("ddsFile", "Upload DESeqDataSet object (.rds):")
+          fileInput("ddsFile", tags$span(style = "overflow-wrap: anywhere;",
+                                         "Upload DESeqDataSet or SummarizedExperiment object (.rds):"),
+                    accept = c(".rds", ".Rds", ".RDS")),
+          uiOutput("customAssayUI")
         ),
+        selectInput("customGeneIdType", label = div(
+          "Gene identifiers:",
+          tags$span(icon("circle-question")) %>%
+            add_prompt(
+              message = "Auto-detect recognises human Ensembl gene IDs (ENSG..., with or without version suffix); otherwise gene symbols are assumed. Ensembl IDs are mapped to gene symbols (org.Hs.eg.db); IDs mapping to the same symbol are summed. Gene symbols of the metabolic network that are not found (e.g. current HGNC symbols such as GBA1) are matched via alias.",
+              position = "right",
+              type = "info",
+              size = "large",
+              rounded = TRUE
+            )
+        ),
+        choices = c("Auto-detect" = "auto", "Gene symbols" = "symbol", "Ensembl gene IDs" = "ensembl"),
+        selected = "auto"),
         bs4Dash::actionButton("computeCustomRAS", "Compute Reaction Activity Scores", status = "warning"),
         uiOutput("customRASmessageUI") %>% withSpinner(., type = 7, color="#164863", size = 0.5, hide.ui = FALSE)
       ),

@@ -29,7 +29,7 @@ Welcome to **GD2Viz**, a powerful and user-friendly visualization tool designed 
 ### Custom Dataset Analysis
 
 * Upload your own RNA-Seq data and compute RAS and GD2 Scores locally.
-* Supports input as raw count matrices  with metadata (as .tsv files) or `DESeqDataSet` objects.
+* Supports input as raw count matrices with metadata (tab-, comma- or semicolon-separated text files), `DESeqDataSet` or `SummarizedExperiment` objects, with gene symbols or human Ensembl gene IDs.
 
 ### Differential Expression & Group Comparison
 

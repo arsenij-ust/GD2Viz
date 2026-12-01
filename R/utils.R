@@ -77,12 +77,8 @@ normalizeTestDataset <- function(counts = NULL, metadata = NULL, dds = NULL, geo
       stop("Sample names in counts must match row names in metadata.")
     }
 
-    # Align metadata with counts, handling single sample
-    if (ncol(counts) == 1) {
-      metadata <- metadata[rownames(metadata) == colnames(counts), , drop = FALSE]
-    } else {
-      metadata <- metadata[colnames(counts),]
-    }
+    # Align metadata with counts (drop = FALSE: single sample or single column)
+    metadata <- metadata[colnames(counts), , drop = FALSE]
     
     dds <- suppressWarnings(DESeqDataSetFromMatrix(countData = as.matrix(counts),
                                   colData = metadata,

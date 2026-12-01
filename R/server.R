@@ -1755,176 +1755,124 @@ gd2visServer <- function(input, output, session, data_path = NULL) {
   customLFCData <- reactiveVal(NULL)
   
   ## Set variables -----
-  observeEvent(input$metadataFile, {
+  resetCustomResults <- function() {
     customData(NULL)
     customGD2(NULL)
     customRASMessages(NULL)
     customLFCData(NULL)
-  })
-  
-  observeEvent(input$countsFile, {
-    customData(NULL)
-    customGD2(NULL)
-    customRASMessages(NULL)
-    customLFCData(NULL)
-  })
-  
+  }
+  observeEvent(input$metadataFile, resetCustomResults())
+  observeEvent(input$countsFile, resetCustomResults())
+
+  ## Uploaded R object (DESeqDataSet / SummarizedExperiment) -----
+  customObject <- reactiveVal(NULL)
   observeEvent(input$ddsFile, {
-    customData(NULL)
-    customGD2(NULL)
-    customRASMessages(NULL)
-    customLFCData(NULL)
+    resetCustomResults()
+    customObject(NULL)
+    obj <- tryCatch(readRDS(input$ddsFile$datapath), error = function(e) e)
+    if (inherits(obj, "error")) {
+      customRASMessages(list(error = paste("The file could not be read as .rds file:", conditionMessage(obj))))
+    } else if (!methods::is(obj, "SummarizedExperiment")) {
+      customRASMessages(list(error = paste0(
+        "The uploaded object must be a DESeqDataSet or a SummarizedExperiment (found: ",
+        paste(class(obj), collapse = ", "), ").")))
+    } else {
+      customObject(obj)
+    }
   })
-  
+
+  # select the assay with the raw counts if the object has several assays
+  output$customAssayUI <- renderUI({
+    obj <- customObject()
+    req(input$dataType == "dds", obj)
+    an <- SummarizedExperiment::assayNames(obj)
+    if (is.null(an)) an <- paste0("assay", seq_along(SummarizedExperiment::assays(obj)))
+    if (length(an) < 2) return(NULL)
+    selectInput("customAssay", "Assay with raw counts:", choices = an,
+                selected = if ("counts" %in% an) "counts" else an[1])
+  })
+
   ## Compute RAS of user data -----
   observeEvent(input$computeCustomRAS, {
-    customDataVal <- NULL
-    errorMessage <- NULL
-    warningMessage <- NULL
-    successMessage <- NULL
-    
-    if (input$dataType == "countMeta") {
-      if (is.null(input$metadataFile) || is.null(input$countsFile)) {
-        warningMessage <- "Please upload both metadata and counts files to compute RAS."
-      }
-    } else if (input$dataType == "dds") {
-      if (is.null(input$ddsFile)) {
-        warningMessage <- "Please upload the DDS file to compute RAS."
-      }
+    missing_input <- if (input$dataType == "countMeta") {
+      if (is.null(input$metadataFile) || is.null(input$countsFile))
+        "Please upload both metadata and counts files to compute RAS."
+    } else if (is.null(customObject())) {
+      if (is.null(input$ddsFile)) "Please upload a DESeqDataSet or SummarizedExperiment (.rds) file to compute RAS."
+      else return()  # the file could not be read; the error is already shown
     }
-    
-    if (input$dataType == "countMeta" &&
-        !is.null(input$metadataFile) && !is.null(input$countsFile)) {
-      customColdata <- read.table(
-        file = input$metadataFile$datapath,
-        sep = "\t",
-        header = TRUE
-      )
-      customCounts <- read.table(
-        file = input$countsFile$datapath,
-        sep = "\t",
-        header = TRUE
-      )
+    resetCustomResults()
+    if (!is.null(missing_input)) {
+      customRASMessages(list(warnings = missing_input))
+      return()
+    }
 
-      if (names(customColdata)[1] == "X") {
-        print(TRUE)
-        rownames(customColdata) <- customColdata[[1]]
-        customColdata <- customColdata[, -1, drop = FALSE]
-      }
-      
-      if (names(customCounts)[1] == "X") {
-        rownames(customCounts) <- customCounts[[1]]
-        customCounts <- customCounts[, -1, drop = FALSE]
-      }
-      
-      tryCatch({
-        geneSymbols <- rownames(customCounts)
-        validSymbols <- names(metadata(trainData)$geom)
-        if (!any(geneSymbols %in% validSymbols)) {
-          errorMessage <- "None of the gene identifiers in your counts file match known gene symbols. Please provide gene symbols, not Ensembl IDs or other formats."
+    warnings <- character(0)
+    error <- NULL
+    gene_id_type <- if (is.null(input$customGeneIdType)) "auto" else input$customGeneIdType
+
+    result <- withProgress(message = "Computing reaction activity scores...", value = 0.3, {
+      tryCatch(withCallingHandlers({
+        if (input$dataType == "countMeta") {
+          customCounts <- readTabularFile(input$countsFile$datapath, "counts")
+          customColdata <- readTabularFile(input$metadataFile$datapath, "metadata")
+          computeReactionActivityScores(
+            counts = customCounts,
+            metadata = customColdata,
+            mgraph = mgraph,
+            geom = metadata(trainData)$geom,
+            gene_id_type = gene_id_type
+          )
+        } else {
+          computeReactionActivityScores(
+            dds = customObject(),
+            assay_name = input$customAssay,
+            mgraph = mgraph,
+            geom = metadata(trainData)$geom,
+            gene_id_type = gene_id_type
+          )
         }
-        
-        customDataVal <- computeReactionActivityScores(
-          counts = customCounts,
-          metadata = customColdata,
-          mgraph = mgraph,
-          geom = metadata(trainData)$geom
-        )
-        successMessage <- "RAS computed successfully!"
       }, warning = function(w) {
-        warningMessage <<- w$message
-      }, error = function(e) {
-        errorMessage <<- e$message
+        # collect warnings without aborting the computation
+        warnings <<- c(warnings, conditionMessage(w))
+        invokeRestart("muffleWarning")
+      }, message = function(m) invokeRestart("muffleMessage")),
+      error = function(e) {
+        error <<- conditionMessage(e)
+        NULL
       })
-    } else if (input$dataType == "dds" && !is.null(input$ddsFile)) {
-      tryCatch({
-        custom_dds <- readRDS(input$ddsFile$datapath)
-        
-        geneSymbols <- rownames(custom_dds)
-        validSymbols <- names(metadata(trainData)$geom)
-        if (!any(geneSymbols %in% validSymbols)) {
-          errorMessage <- "None of the gene identifiers in your counts file match known gene symbols. Please provide gene symbols, not Ensembl IDs or other formats."
-        }
-        
-        customDataVal <- computeReactionActivityScores(
-          dds = custom_dds,
-          mgraph = mgraph,
-          geom = metadata(trainData)$geom
-        )
-        successMessage <- "RAS computed successfully!"
-      }, warning = function(w) {
-        warningMessage <<- w$message
-      }, error = function(e) {
-        errorMessage <<- e$message
-      })
-    }
-    customData(customDataVal)
+    })
+
+    customData(result)
     customRASMessages(list(
-      error = errorMessage,
-      warning = warningMessage,
-      success = successMessage
+      error = error,
+      warnings = unique(warnings),
+      info = if (!is.null(result)) formatGeneReport(result$gene_report),
+      success = if (!is.null(result)) sprintf("RAS computed successfully for %d samples!", ncol(result$ras))
     ))
   })
-  
+
   output$customRASmessageUI <- renderUI({
-    req(input$computeCustomRAS)
-    
-    errorMessage <- customRASMessages()$error
-    warningMessage <- customRASMessages()$warning
-    successMessage <- customRASMessages()$success
-    
-    if (!is.null(errorMessage)) {
-      return(HTML(
-        paste0(
-          '<div style="color: red; display: flex; align-items: center;">',
-          as.character(
-            shiny::icon(
-              "exclamation-triangle",
-              class = "fa-lg",
-              style = "margin-right: 8px;"
-            )
-          ),
-          '<p style="margin: 0;">',
-          errorMessage,
-          '</p>',
-          '</div>'
-        )
-      ))
+    msgs <- customRASMessages()
+    req(msgs)
+
+    line <- function(text, color, icon_name) {
+      div(
+        style = paste0("color: ", color, "; display: flex; align-items: flex-start; margin-top: 6px;"),
+        shiny::icon(icon_name, class = "fa-lg", style = "margin-right: 8px; margin-top: 3px;"),
+        tags$p(style = "margin: 0;", text)
+      )
     }
-    
-    if (!is.null(warningMessage)) {
-      return(HTML(
-        paste0(
-          '<div style="color: orange; display: flex; align-items: center;">',
-          as.character(
-            shiny::icon(
-              "exclamation-triangle",
-              class = "fa-lg",
-              style = "margin-right: 8px;"
-            )
-          ),
-          '<p style="margin: 0;">',
-          warningMessage,
-          '</p>',
-          '</div>'
-        )
-      ))
-    }
-    
-    if (!is.null(successMessage)) {
-      return(HTML(
-        paste0(
-          '<div style="display: flex; align-items: center; color: green;">',
-          as.character(
-            shiny::icon("check", class = "fa-lg", style = "margin-right: 8px; color: green;")
-          ),
-          '<p style="margin: 0;">',
-          successMessage,
-          '</p>',
-          '</div>'
-        )
-      ))
-    }
+
+    tagList(
+      if (!is.null(msgs$error)) line(msgs$error, "red", "exclamation-triangle"),
+      if (!is.null(msgs$success)) line(msgs$success, "green", "check"),
+      if (length(msgs$info)) {
+        tags$ul(style = "color: #6c757d; font-size: 0.9em; margin: 4px 0 0 0; padding-left: 26px;",
+                lapply(msgs$info, tags$li))
+      },
+      lapply(msgs$warnings, function(w) line(w, "#d97706", "exclamation-triangle"))
+    )
   })
   
   output$selectCustomGroupUI <- renderUI({
